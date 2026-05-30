@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: theme("colors.hairline");
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: theme("colors.bg");
+    color: theme("colors.text-primary");
+    font-family: theme("fontFamily.body");
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(201, 169, 110, 0.28);
+    color: theme("colors.text-primary");
+  }
+
+  /* Cinematic custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: theme("colors.bg");
+  }
+  ::-webkit-scrollbar-thumb {
+    background: theme("colors.hairline");
+    border-radius: 999px;
+    border: 2px solid theme("colors.bg");
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: theme("colors.text-muted");
+  }
+}
+
+@layer components {
+  /* Gradient text helper */
+  .text-gradient-aura {
+    background: theme("backgroundImage.gradient-aura");
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-flux {
+    background: theme("backgroundImage.gradient-flux");
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Glassmorphism surface */
+  .glass {
+    background: rgba(22, 22, 22, 0.55);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(245, 240, 232, 0.08);
+  }
+
+  /* Gold-tinted shimmer skeleton */
+  .shimmer-gold {
+    background: linear-gradient(
+      90deg,
+      rgba(22, 22, 22, 0) 0%,
+      rgba(201, 169, 110, 0.14) 50%,
+      rgba(22, 22, 22, 0) 100%
+    );
+    background-size: 200% 100%;
+  }
+
+  /* Film grain overlay (apply to a fixed full-screen element) */
+  .grain-overlay {
+    background-image: theme("backgroundImage.grain");
+    background-size: 220px 220px;
+    mix-blend-mode: overlay;
+    opacity: 0.035;
+    pointer-events: none;
+  }
+
+  /* Focus ring tuned to gold accent */
+  .focus-aura:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px theme("colors.bg"),
+      0 0 0 4px rgba(201, 169, 110, 0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
